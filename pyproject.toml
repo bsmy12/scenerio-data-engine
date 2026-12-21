@@ -9,7 +9,7 @@ dependencies = [
     "fiftyone>=1.22.1",
     "nuscenes-devkit>=1.2.0",
     "pandas>=2.3.3",
-    "pyarrow>=26.0.1",
+    "pyarrow<22",
     "pydantic-settings>=2.16.4",
     "torch>=2.15.0",
     "torchvision>=0.29.2",
@@ -40,3 +40,17 @@ torch = { index = "pytorch-cu132" }
 name = "pytorch-cu132" 
 url = "https://download.pytorch.org/whl/cu132/"
 explicit = true
+
+[tool.ruff]
+line-length = 100 
+target-version = "py310"
+
+[tool.ruff.lint] 
+select = ["E", "F", "I", "B", "UP", "SIM", "N"] 
+
+[tool.mypy] 
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
